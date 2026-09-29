@@ -137,7 +137,7 @@ export default function AboutPage() {
               <div className="absolute inset-0 flex items-center -translate-x-1/2 justify-center pointer-events-none opacity-70 transform">
                 <img src="/images/homepage/banner-bg-logo.png" alt="" />
               </div>
-              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[4/2.5] rounded-tl-4xl rounded-tr-4xl rounded-br-4xl rounded-bl-[200px] overflow-hidden bg-slate-100 transform rotate-1 md:rotate-2 hover:rotate-0 transition duration-500">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[4/2.5] rounded-tl-4xl rounded-tr-4xl rounded-br-4xl rounded-bl-[200px] overflow-hidden bg-slate-100 duration-500">
                 <Image
                   src="/images/homepage/banner-image.png"
                   alt=""

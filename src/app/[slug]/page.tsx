@@ -15,6 +15,19 @@ import RehabCard, { RehabCenterCardData } from '@/components/rehabs/RehabCard'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
+// Wagtail StreamField comes back as an array of blocks (e.g. [{ type: 'rich_text', value: '<p>...</p>' }]).
+// Concatenate the rich_text block values back into a single HTML string for rendering.
+type StreamFieldValue = string | { type: string; value: string }[] | null | undefined
+
+function streamFieldToHtml(value: StreamFieldValue): string {
+    if (!value) return ''
+    if (typeof value === 'string') return value
+    if (Array.isArray(value)) {
+        return value.map((block) => (typeof block?.value === 'string' ? block.value : '')).join('')
+    }
+    return ''
+}
+
 // ── Fetch functions ──
 
 async function getCityPage(slug: string) {
@@ -97,6 +110,8 @@ export default async function SlugPage({ params }: PageProps) {
     // ── 1. City Landing Page ──
     const cityPage = await getCityPage(slug)
     if (cityPage) {
+        const introHtml = streamFieldToHtml(cityPage.intro)
+        const aboutHtml = streamFieldToHtml(cityPage.about)
         return (
             <div className="min-h-screen bg-white text-slate-800 font-sans antialiased">
                 <Header />
@@ -108,15 +123,15 @@ export default async function SlugPage({ params }: PageProps) {
                         { label: cityPage.title },
                     ]}
                 />
-                {cityPage.intro && (
+                {introHtml && (
                     <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: cityPage.intro }} />
+                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: introHtml }} />
                     </div>
                 )}
                 <ListingSection defaultCity={cityPage.default_city} defaultTreatment="" />
-                {cityPage.about && (
+                {aboutHtml && (
                     <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: cityPage.about }} />
+                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: aboutHtml }} />
                     </div>
                 )}
                 {cityPage.city_faqs?.length > 0 && <LandingFAQ faqs={cityPage.city_faqs} />}
@@ -130,17 +145,20 @@ export default async function SlugPage({ params }: PageProps) {
     if (seoPage) {
         const rehabs = await getRehabsByIds(seoPage.selected_rehab_ids || [])
         const badges = [seoPage.hero_badge_1, seoPage.hero_badge_2, seoPage.hero_badge_3, seoPage.hero_badge_4].filter(Boolean)
+        const heroLeftHtml = streamFieldToHtml(seoPage.hero_left_text)
+        const introHtml = streamFieldToHtml(seoPage.intro_text)
+        const finalThoughtsHtml = streamFieldToHtml(seoPage.final_thoughts_content)
         const contentSections = [
-            { title: seoPage.section_1_title, content: seoPage.section_1_content },
-            { title: seoPage.section_2_title, content: seoPage.section_2_content },
-            { title: seoPage.section_3_title, content: seoPage.section_3_content },
-            { title: seoPage.section_4_title, content: seoPage.section_4_content },
-            { title: seoPage.section_5_title, content: seoPage.section_5_content },
+            { title: seoPage.section_1_title, content: streamFieldToHtml(seoPage.section_1_content) },
+            { title: seoPage.section_2_title, content: streamFieldToHtml(seoPage.section_2_content) },
+            { title: seoPage.section_3_title, content: streamFieldToHtml(seoPage.section_3_content) },
+            { title: seoPage.section_4_title, content: streamFieldToHtml(seoPage.section_4_content) },
+            { title: seoPage.section_5_title, content: streamFieldToHtml(seoPage.section_5_content) },
         ].filter((s) => s.title || s.content)
         const bottomSections = [
-            { title: seoPage.bottom_section_1_title, content: seoPage.bottom_section_1_content },
-            { title: seoPage.bottom_section_2_title, content: seoPage.bottom_section_2_content },
-            { title: seoPage.bottom_section_3_title, content: seoPage.bottom_section_3_content },
+            { title: seoPage.bottom_section_1_title, content: streamFieldToHtml(seoPage.bottom_section_1_content) },
+            { title: seoPage.bottom_section_2_title, content: streamFieldToHtml(seoPage.bottom_section_2_content) },
+            { title: seoPage.bottom_section_3_title, content: streamFieldToHtml(seoPage.bottom_section_3_content) },
         ].filter((s) => s.title || s.content)
 
         return (
@@ -158,8 +176,8 @@ export default async function SlugPage({ params }: PageProps) {
                                 {seoPage.hero_subtitle && (
                                     <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">{seoPage.hero_subtitle}</p>
                                 )}
-                                {seoPage.hero_left_text && (
-                                    <div className="prose prose-sm text-slate-600 mb-6" dangerouslySetInnerHTML={{ __html: seoPage.hero_left_text }} />
+                                {heroLeftHtml && (
+                                    <div className="prose prose-sm text-slate-600 mb-6" dangerouslySetInnerHTML={{ __html: heroLeftHtml }} />
                                 )}
                                 <div className="mb-6">
                                     <Link href="#listings" className="inline-flex items-center px-6 py-3 text-white font-bold text-sm rounded-full" style={{ backgroundColor: '#318bb0' }}>
@@ -187,9 +205,9 @@ export default async function SlugPage({ params }: PageProps) {
                 </section>
 
                 {/* Intro */}
-                {seoPage.intro_text && (
+                {introHtml && (
                     <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: seoPage.intro_text }} />
+                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: introHtml }} />
                     </section>
                 )}
 
@@ -260,10 +278,10 @@ export default async function SlugPage({ params }: PageProps) {
                 )}
 
                 {/* Final thoughts */}
-                {(seoPage.final_thoughts_title || seoPage.final_thoughts_content) && (
+                {(seoPage.final_thoughts_title || finalThoughtsHtml) && (
                     <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                         {seoPage.final_thoughts_title && <h2 className="text-2xl font-serif mb-4" style={{ color: '#318bb0' }}>{seoPage.final_thoughts_title}</h2>}
-                        {seoPage.final_thoughts_content && <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: seoPage.final_thoughts_content }} />}
+                        {finalThoughtsHtml && <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: finalThoughtsHtml }} />}
                     </section>
                 )}
 
