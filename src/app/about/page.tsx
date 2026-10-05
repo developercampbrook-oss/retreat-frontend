@@ -112,9 +112,9 @@ export default function AboutPage() {
     <main className="bg-white text-slate-800">
       <Header />
       <section className="w-full px-4 sm:px-6 lg:px-12 pt-6 pb-4">
-        <div className="px-6 sm:px-12 lg:px-12 bg-[#f8f3ea] rounded-3xl border border-slate-200/50 relative pb-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center p-8 sm:px-8 py-6 pb-10 relative z-10">
-            <div className="md:col-span-6 flex flex-col justify-center">
+        <div className="px-2 sm:px-8 lg:px-12 bg-[#f8f3ea] rounded-3xl border border-slate-200/50 relative pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-4 sm:p-8 md:py-6 pb-10 relative z-10">
+            <div className="lg:col-span-6 flex flex-col justify-center">
               {/* Breadcrumbs */}
               <nav className="text-xs font-semibold text-[#8e8070] mb-4 flex items-center gap-1.5 flex-wrap"><a className="hover:text-brand-blue transition" href="/">Home</a><span className="text-[#8e8070]">›</span><span className="text-[#8e8070]">About us</span>
               </nav>
@@ -132,12 +132,12 @@ export default function AboutPage() {
 
               </p>
             </div>
-            <div className="md:col-span-1 relative w-full flex justify-center items-center"></div>
-            <div className="md:col-span-5 relative w-full flex justify-center items-center">
+            <div className="hidden lg:flex lg:col-span-1 relative w-full justify-center items-center"></div>
+            <div className="lg:col-span-5 relative w-full flex justify-center items-center">
               <div className="absolute inset-0 flex items-center -translate-x-1/2 justify-center pointer-events-none opacity-70 transform">
                 <img src="/images/homepage/banner-bg-logo.png" alt="" />
               </div>
-              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[4/2.5] rounded-tl-4xl rounded-tr-4xl rounded-br-4xl rounded-bl-[200px] overflow-hidden bg-slate-100 duration-500">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/2.5] rounded-tl-4xl rounded-tr-4xl rounded-br-4xl rounded-bl-[200px] overflow-hidden bg-slate-100 duration-500">
                 <Image
                   src="/images/homepage/banner-image.png"
                   alt=""
@@ -151,7 +151,7 @@ export default function AboutPage() {
         </div>
       </section>
       {/* ================= WHO WE ARE (photo + copy) ================= */}
-      <section className="py-20 pb-0 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-20 pb-0 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-[4/3.4] w-full rounded-[24px] overflow-hidden">
             <Image
@@ -163,10 +163,10 @@ export default function AboutPage() {
             />
           </div>
           <div>
-            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-[20px] font-normal">
+            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-sm sm:text-base lg:text-[20px] font-normal">
               Who we are
             </span>
-            <p className="text-[44px] font-medium text-[#318bb0] leading-tight mb-6">
+            <p className="text-[26px] sm:text-4xl lg:text-[44px] font-medium text-[#318bb0] leading-tight mb-6">
               A trusted starting point for your recovery journey
             </p>
             <div className="space-y-4 text-[#666666] text-sm sm:text-base leading-relaxed">
@@ -183,13 +183,13 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="py-20 pb-0 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-20 pb-0 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-[20px] font-normal">
+            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-sm sm:text-base lg:text-[20px] font-normal">
               What we offer
             </span>
-            <p className="text-[44px] font-medium text-[#318bb0] leading-tight">
+            <p className="text-[26px] sm:text-4xl lg:text-[44px] font-medium text-[#318bb0] leading-tight">
               Helping you discover{' '}
               <span className="inline-block px-4 py-1 bg-[#318bb0] text-white rounded-full">recovery</span>
               <br className="hidden sm:block" /> options that fit your needs
@@ -200,7 +200,7 @@ export default function AboutPage() {
             {/* Left Column: Card 1 (top) + extra copy & CTA (bottom) */}
             <div className="flex flex-col gap-6 h-full justify-between">
               {/* Card 1 itself */}
-              <div className="bg-white border border-slate-200 rounded-[24px] p-8 flex flex-col transition-all duration-300 hover:bg-[#318bb0] hover:border-transparent group cursor-pointer">
+              <div className="bg-white border border-slate-200 rounded-[24px] p-5 sm:p-8 flex flex-col transition-all duration-300 hover:bg-[#318bb0] hover:border-transparent group cursor-pointer">
                 <div className="flex items-start justify-between mb-6">
                   <span className="text-base text-slate-400 font-semibold transition-colors duration-300 group-hover:text-white/80">{offerCards[0].num}</span>
                   <div className="text-[#318bb0] transition-colors duration-300 group-hover:text-white">
@@ -253,13 +253,13 @@ export default function AboutPage() {
         </div>
       </section>
       {/* ================= WHO WE ARE (feature list + illustration) ================= */}
-      <section className="py-20 pb-0 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-20 pb-0 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-[20px] font-normal">
+            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-sm sm:text-base lg:text-[20px] font-normal">
               Who we are
             </span>
-            <p className="text-[44px] font-semibold text-[#318bb0] leading-tight mb-4">
+            <p className="text-[26px] sm:text-4xl lg:text-[44px] font-semibold text-[#318bb0] leading-tight mb-4">
               A trusted starting point for your recovery journey
             </p>
             <h3 className="text-[#3bb89b] font-bold text-lg mb-2">
@@ -303,11 +303,11 @@ export default function AboutPage() {
           </div>
 
           {/* Illustration */}
-          <div className="relative flex items-center justify-center py-10 min-h-[400px]">
+          <div className="relative flex items-center justify-center py-6 md:py-10 md:min-h-[400px]">
             <img
               src={whoWeAreFeatures[activeIndex].image}
               alt={whoWeAreFeatures[activeIndex].title}
-              className="max-h-[400px] object-contain transition-opacity duration-300"
+              className="max-h-[260px] md:max-h-[400px] object-contain transition-opacity duration-300"
             />
           </div>
         </div>
@@ -317,14 +317,14 @@ export default function AboutPage() {
 
 
       {/* ================= VISION & MISSION ================= */}
-      <section className="py-20 pb-0 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-20 pb-0 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
           {/* Vision */}
-          <div className="bg-white border border-slate-200 rounded-4xl p-8 sm:p-10">
-            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-[20px] font-normal">
+          <div className="bg-white border border-slate-200 rounded-4xl p-5 sm:p-8 lg:p-10">
+            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-sm sm:text-base lg:text-[20px] font-normal">
               Our Vision
             </span>
-            <p className="text-[44px] font-semibold text-[#318bb0] leading-none mb-5">
+            <p className="text-[26px] sm:text-4xl lg:text-[44px] font-semibold text-[#318bb0] leading-tight lg:leading-none mb-5">
               A future where finding the right recovery support is easier
             </p>
             <div className="space-y-4 text-slate-600 text-sm leading-relaxed">
@@ -335,11 +335,11 @@ export default function AboutPage() {
           </div>
 
           {/* Mission */}
-          <div className="bg-white border border-slate-200 rounded-4xl p-8 sm:p-10">
-            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-[20px] font-normal">
+          <div className="bg-white border border-slate-200 rounded-4xl p-5 sm:p-8 lg:p-10">
+            <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-sm sm:text-base lg:text-[20px] font-normal">
               Our Mission
             </span>
-            <p className="text-[44px] font-semibold text-[#318bb0] leading-none mb-5">
+            <p className="text-[26px] sm:text-4xl lg:text-[44px] font-semibold text-[#318bb0] leading-tight lg:leading-none mb-5">
               To simplify the journey from searching for help to finding the right care
             </p>
             <p className="text-slate-600 text-sm leading-relaxed mb-5">
@@ -359,18 +359,18 @@ export default function AboutPage() {
       </section>
 
       {/* ================= TEAM ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-[20px] font-normal">
+          <span className="inline-block px-6 py-1.5 mb-5 rounded-full bg-slate-100 text-[#7c7c7c] text-sm sm:text-base lg:text-[20px] font-normal">
             Our Team
           </span>
-          <p className="text-[44px] font-semibold text-[#318bb0] leading-tight mb-14 max-w-xl">
+          <p className="text-[26px] sm:text-4xl lg:text-[44px] font-semibold text-[#318bb0] leading-tight mb-8 md:mb-14 max-w-xl">
             The People Behind Better Recovery Discovery
           </p>
 
           <div className="space-y-16">
             {team.map((member, idx) => (
-              <div key={idx} className="grid md:grid-cols-[220px_1fr] gap-8 items-start">
+              <div key={idx} className="grid sm:grid-cols-[180px_1fr] lg:grid-cols-[220px_1fr] gap-6 sm:gap-8 items-start">
                 <div className="relative aspect-[3/3.6] w-full max-w-[220px] rounded-[45%_55%_50%_50%/60%_55%_45%_40%] overflow-hidden bg-[#7cc7e8]" />
                 <div>
                   <p className="text-[#318bb0] font-bold text-lg mb-2">{member.name}</p>

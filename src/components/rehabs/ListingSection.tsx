@@ -236,7 +236,7 @@ export default function ListingSection({
 
         {/* Main grid */}
 
-        <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr_280px] gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_280px] gap-6 xl:gap-8">
 
           {/* Left sidebar */}
           <aside className="hidden lg:block  border border-slate-200 rounded-3xl px-6 py-8">
@@ -315,7 +315,7 @@ export default function ListingSection({
           </main>
 
           {/* Right sidebar */}
-          <aside className="space-y-6">
+          <aside className="space-y-6 lg:col-start-2 xl:col-start-auto md:grid md:grid-cols-1 md:max-w-md md:mx-auto lg:mx-0 lg:max-w-none xl:block">
             {/* Doctor widget */}
             <div className="bg-[#f7f7f7] border border-slate-200/60 rounded-4xl p-6  flex flex-col items-center text-center">
               <div className="relative w-50 h-60  mb-4">

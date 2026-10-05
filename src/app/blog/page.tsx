@@ -68,13 +68,13 @@ export default async function BlogListingPage() {
       <Header />
 
       {/* Main Container */}
-      <main className="w-full px-6 sm:px-12 lg:px-12 mt-12 mb-16">
+      <main className="w-full px-3 sm:px-8 lg:px-12 mt-8 md:mt-12 mb-12 md:mb-16">
         {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
           <span className="text-xs font-bold uppercase tracking-wider text-teal-600 px-3 py-1 bg-teal-50 rounded-full">
             Resources & Insights
           </span>
-          <h1 className="text-4xl sm:text-5xl font-serif text-[#318bb0] mt-4 mb-6 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#318bb0] mt-4 mb-4 md:mb-6 leading-tight">
             Blogs & Articles
           </h1>
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
@@ -84,9 +84,9 @@ export default async function BlogListingPage() {
 
         {/* Featured Post (Big Card) */}
         {featuredPost && (
-          <div className="mb-16 bg-white rounded-3xl border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-md transition duration-300">
+          <div className="mb-10 md:mb-16 bg-white rounded-3xl border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-md transition duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[300px] bg-slate-100">
+              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-slate-100">
                 <Image
                   src={featuredPost.featured_image?.full_url || FALLBACK_IMAGES[0]}
                   alt={featuredPost.title}
@@ -96,7 +96,7 @@ export default async function BlogListingPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between">
+              <div className="lg:col-span-5 p-5 sm:p-8 lg:p-12 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3 text-xs text-slate-500 mb-4">
                     <span className="font-semibold text-teal-600 uppercase tracking-wider">
@@ -115,7 +115,7 @@ export default async function BlogListingPage() {
                     </span>
                   </div>
                   <Link href={`/blog/${featuredPost.meta.slug}`}>
-                    <h2 className="text-2xl sm:text-3xl font-serif text-brand-blue hover:text-teal-600 transition leading-tight mb-4">
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif text-brand-blue hover:text-teal-600 transition leading-tight mb-4">
                       {featuredPost.title}
                     </h2>
                   </Link>
@@ -141,7 +141,7 @@ export default async function BlogListingPage() {
             <h3 className="text-xl font-bold text-brand-blue mb-8 border-b border-slate-200 pb-4">
               Latest Publications
             </h3>
-            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-5 gap-6">
+            <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-5 gap-6">
               {remainingPosts.map((post, idx) => {
                 const image = post.featured_image?.full_url || FALLBACK_IMAGES[(idx + 1) % FALLBACK_IMAGES.length]
                 const excerpt = post.intro || ''

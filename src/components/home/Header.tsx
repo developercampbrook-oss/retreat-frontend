@@ -153,7 +153,7 @@ export default function Header() {
     >
       <div className="rounded-2xl md:rounded-3xl" style={{ background: 'linear-gradient(to right, #f2e9d8, #f7f2e8, #f2e9d8)' }}>
         {/* ── Main bar ── */}
-        <div className="px-3 md:px-8 py-4 md:py-5 flex items-center justify-between gap-6">
+        <div className="px-3 md:px-8 py-4 md:py-5 flex items-center justify-between gap-3 xl:gap-6">
 
           {/* Logo */}
           <div className='flex gap-4 items-center'>
@@ -174,7 +174,7 @@ export default function Header() {
           </div>
 
           {/* Desktop Nav — wrapper for positioning mega menu */}
-          <div className="hidden md:flex items-center gap-1 relative" ref={navRef}>
+          <div className="hidden lg:flex items-center gap-0 xl:gap-1 relative" ref={navRef}>
             {NAV_ITEMS.map((item) => {
               const isActive = activeMega === item.key
               const hasDropdown = !item.href
@@ -184,7 +184,7 @@ export default function Header() {
                   <Link
                     key={item.key}
                     href={item.href}
-                    className="px-4 py-2 rounded-full text-base font-bold transition-colors"
+                    className="px-3 xl:px-4 py-2 rounded-full text-base font-bold transition-colors"
                     style={{ color: '#8e8070' }}
                   >
                     {item.label}
@@ -196,7 +196,7 @@ export default function Header() {
                 <button
                   key={item.key}
                   onClick={() => toggleMega(item.key)}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-t-xl rounded-tr-xl text-base font-bold transition-colors"
+                  className="flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-t-xl rounded-tr-xl text-base font-bold transition-colors"
                   style={{
                     backgroundColor: isActive ? '#318bb0' : 'transparent',
                     color: isActive ? '#ffffff' : '#8e8070',
@@ -379,7 +379,7 @@ export default function Header() {
           {/* Phone */}
           <a
             href="tel:18005699881"
-            className="hidden md:inline-flex items-center gap-2 font-extrabold text-xl hover:opacity-80 transition shrink-0"
+            className="hidden lg:inline-flex items-center gap-2 font-extrabold text-lg xl:text-xl whitespace-nowrap hover:opacity-80 transition shrink-0"
             style={{ color: '#318bb0' }}
           >
             <div
@@ -392,7 +392,7 @@ export default function Header() {
           </a>
 
           {/* Mobile Actions */}
-          <div className="flex md:hidden items-center gap-3">
+          <div className="flex lg:hidden items-center gap-3">
             {/* Phone Button */}
             <a
               href="tel:18005699881"
@@ -424,7 +424,7 @@ export default function Header() {
               onClick={() => setIsMobileMenuOpen(false)}
             />
             {/* Drawer Panel */}
-            <div className="fixed top-0 right-0 bottom-0 z-[100] bg-white flex flex-col w-[90%] h-full shadow-2xl overflow-hidden animate-in fade-in slide-in-from-right duration-300">
+            <div className="fixed top-0 right-0 bottom-0 z-[100] bg-white flex flex-col w-[90%] md:w-[420px] md:max-w-[90%] h-full shadow-2xl overflow-hidden animate-in fade-in slide-in-from-right duration-300">
               {/* Mobile Menu Header */}
               <div className="px-6 py-4 flex items-center justify-between border-b border-slate-100">
                 <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>

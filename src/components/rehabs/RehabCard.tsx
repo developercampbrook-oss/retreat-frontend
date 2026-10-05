@@ -46,9 +46,9 @@ export default function RehabCard({ center, onTagClick }: RehabCardProps) {
         <article className="bg-white rounded-[24px] border border-slate-200/80   duration-300 overflow-hidden mb-6">
 
             {/* Photo grid */}
-            <div className="grid grid-cols-12 gap-2 p-4">
+            <div className="grid grid-cols-12 gap-2 p-2 sm:p-4">
                 {/* Main large image */}
-                <div className="col-span-7 relative bg-slate-100 group overflow-hidden rounded-[18px]" style={{ minHeight: '320px' }}>
+                <div className="col-span-7 relative bg-slate-100 group overflow-hidden rounded-[18px]" style={{ minHeight: 'clamp(200px, 40vw, 320px)' }}>
                     {mainPhoto ? (
                         <Image
                             src={mainPhoto} alt={center.name} fill unoptimized
@@ -71,14 +71,14 @@ export default function RehabCard({ center, onTagClick }: RehabCardProps) {
 
                 {/* Two stacked images */}
                 <div className="col-span-5 flex flex-col gap-2">
-                    <div className="relative flex-1 bg-slate-100 group overflow-hidden rounded-[18px]" style={{ minHeight: '106px' }}>
+                    <div className="relative flex-1 bg-slate-100 group overflow-hidden rounded-[18px]" style={{ minHeight: '90px' }}>
                         {secondPhoto ? (
                             <Image src={secondPhoto} alt="" fill unoptimized className="object-cover group-hover:scale-[1.02] transition duration-500" />
                         ) : (
                             <div className="absolute inset-0 bg-slate-100" />
                         )}
                     </div>
-                    <div className="relative flex-1 bg-slate-100 group overflow-hidden rounded-[18px]" style={{ minHeight: '106px' }}>
+                    <div className="relative flex-1 bg-slate-100 group overflow-hidden rounded-[18px]" style={{ minHeight: '90px' }}>
                         {thirdPhoto ? (
                             <Image src={thirdPhoto} alt="" fill unoptimized className="object-cover group-hover:scale-[1.02] transition duration-500" />
                         ) : (
@@ -94,7 +94,7 @@ export default function RehabCard({ center, onTagClick }: RehabCardProps) {
             </div>
 
             {/* Content */}
-            <div className="px-6 py-4 pb-8">
+            <div className="px-4 sm:px-6 py-4 pb-6 sm:pb-8">
                 {/* Location */}
                 <div className="flex items-center gap-1.5 mb-1">
                     <MapPin className="w-5 h-5 shrink-0" style={{ color: '#777' }} />
@@ -103,7 +103,7 @@ export default function RehabCard({ center, onTagClick }: RehabCardProps) {
 
                 {/* Title */}
                 <Link href={`/${center.slug}`}>
-                    <h3 className="text-4xl font-serif leading-tight mb-1.5 hover:opacity-80 transition" style={{ color: '#318bb0' }}>
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif leading-tight mb-1.5 hover:opacity-80 transition" style={{ color: '#318bb0' }}>
                         {center.name}
                     </h3>
                 </Link>
@@ -120,7 +120,7 @@ export default function RehabCard({ center, onTagClick }: RehabCardProps) {
 
                 {/* Description */}
                 {center.short_description && (
-                    <p className="text-base text-[#666666] leading-relaxed mb-4 line-clamp-3">
+                    <p className="text-sm sm:text-base text-[#666666] leading-relaxed mb-4 line-clamp-3">
                         {center.short_description}
                     </p>
                 )}
@@ -141,7 +141,7 @@ export default function RehabCard({ center, onTagClick }: RehabCardProps) {
                                 <Link
                                     key={t.id}
                                     href={`/search?treatment=${t.slug}`}
-                                    className="px-4 py-1 border border-slate-200 text-[#888] hover:border-[#318bb0] hover:text-[#318bb0] bg-[#efefef] text-base font-medium rounded-full transition"
+                                    className="px-3 sm:px-4 py-1 border border-slate-200 text-[#888] hover:border-[#318bb0] hover:text-[#318bb0] bg-[#efefef] text-sm sm:text-base font-medium rounded-full transition"
                                 >
                                     {t.name}
                                 </Link>
@@ -151,17 +151,17 @@ export default function RehabCard({ center, onTagClick }: RehabCardProps) {
                 )}
 
                 {/* CTA buttons */}
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
                     <Link
                         href={`/${center.slug}`}
-                        className="px-8 py-3 text-white font-medium text-base tracking-none uppercase rounded-full transition hover:opacity-90"
+                        className="px-6 sm:px-8 py-3 text-white font-medium text-sm sm:text-base tracking-none uppercase rounded-full transition hover:opacity-90"
                         style={{ backgroundColor: '#38B579' }}
                     >
                         EXPLORE
                     </Link>
                     <a
                         href={center.whatsapp ? `https://wa.me/${center.whatsapp}` : `tel:${center.phone}`}
-                        className="px-8 py-3 text-white font-medium text-base tracking-none uppercase rounded-full transition hover:opacity-90"
+                        className="px-6 sm:px-8 py-3 text-white font-medium text-sm sm:text-base tracking-none uppercase rounded-full transition hover:opacity-90"
                         style={{ backgroundColor: '#318bb0' }}
                     >
                         CONTACT

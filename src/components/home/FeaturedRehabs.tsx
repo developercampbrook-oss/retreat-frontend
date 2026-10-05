@@ -51,7 +51,7 @@ export default function FeaturedRehabs() {
       <section className="py-20 bg-white">
         <div className="px-6 sm:px-12 lg:px-12">
           <div className="h-8 bg-slate-200 rounded w-48 mb-4 animate-pulse" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="bg-slate-100 rounded-[20px] h-64 animate-pulse" />
             ))}
@@ -65,7 +65,7 @@ export default function FeaturedRehabs() {
 
   return (
     <section id="search" className="pt-0 pb-10 md:pb-20 bg-white text-slate-800">
-      <div className="px-2 sm:px-12 lg:px-12">
+      <div className="px-2 sm:px-8 lg:px-12">
 
         {/* Header */}
         <div className="mb-6 md:mb-10">
@@ -76,7 +76,7 @@ export default function FeaturedRehabs() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
           {visible.map((center) => {
             const photo = center.photos?.[0]?.image
             const location = [center.city, center.state].filter(Boolean).join(', ')

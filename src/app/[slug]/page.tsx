@@ -124,14 +124,14 @@ export default async function SlugPage({ params }: PageProps) {
                     ]}
                 />
                 {introHtml && (
-                    <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: introHtml }} />
+                    <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
+                        <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: introHtml }} />
                     </div>
                 )}
                 <ListingSection defaultCity={cityPage.default_city} defaultTreatment="" />
                 {aboutHtml && (
-                    <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: aboutHtml }} />
+                    <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
+                        <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: aboutHtml }} />
                     </div>
                 )}
                 {cityPage.city_faqs?.length > 0 && <LandingFAQ faqs={cityPage.city_faqs} />}
@@ -168,9 +168,9 @@ export default async function SlugPage({ params }: PageProps) {
                 {/* Hero */}
                 <section className="w-full px-4 sm:px-6 lg:px-8 pt-6 pb-4">
                     <div className="max-w-8xl mx-auto bg-[#f8f3ea] rounded-3xl overflow-hidden">
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
-                            <div className="md:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
-                                <h1 className="text-3xl sm:text-4xl font-serif leading-tight mb-4" style={{ color: '#318bb0' }}>
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                            <div className="lg:col-span-7 p-5 sm:p-8 lg:p-12 flex flex-col justify-center">
+                                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif leading-tight mb-4" style={{ color: '#318bb0' }}>
                                     {seoPage.hero_title}
                                 </h1>
                                 {seoPage.hero_subtitle && (
@@ -196,7 +196,7 @@ export default async function SlugPage({ params }: PageProps) {
                                 )}
                             </div>
                             {seoPage.hero_image && (
-                                <div className="md:col-span-5 relative min-h-[280px]">
+                                <div className="lg:col-span-5 relative min-h-[220px] sm:min-h-[300px]">
                                     <Image src={seoPage.hero_image.url} alt={seoPage.hero_title} fill unoptimized className="object-cover" />
                                 </div>
                             )}
@@ -206,8 +206,8 @@ export default async function SlugPage({ params }: PageProps) {
 
                 {/* Intro */}
                 {introHtml && (
-                    <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: introHtml }} />
+                    <section className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
+                        <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: introHtml }} />
                     </section>
                 )}
 
@@ -216,8 +216,8 @@ export default async function SlugPage({ params }: PageProps) {
                     <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
                         {contentSections.map((section, idx) => (
                             <div key={idx}>
-                                {section.title && <h2 className="text-2xl font-serif mb-4" style={{ color: '#318bb0' }}>{section.title}</h2>}
-                                {section.content && <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: section.content }} />}
+                                {section.title && <h2 className="text-xl sm:text-2xl font-serif mb-3 sm:mb-4" style={{ color: '#318bb0' }}>{section.title}</h2>}
+                                {section.content && <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: section.content }} />}
                             </div>
                         ))}
                     </section>
@@ -225,13 +225,13 @@ export default async function SlugPage({ params }: PageProps) {
 
                 {/* Rehab Listings + Sidebar */}
                 {rehabs.length > 0 && (
-                    <section id="listings" className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <section id="listings" className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
                         {seoPage.listing_section_title && (
-                            <h2 className="text-2xl sm:text-3xl font-serif mb-8" style={{ color: '#318bb0' }}>
+                            <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif mb-6 md:mb-8" style={{ color: '#318bb0' }}>
                                 {seoPage.listing_section_title}
                             </h2>
                         )}
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
                             <div className="lg:col-span-8 space-y-0">
                                 {rehabs.map((center: RehabCenterCardData) => (
                                     <RehabCard key={center.id} center={center} />
@@ -239,7 +239,7 @@ export default async function SlugPage({ params }: PageProps) {
                             </div>
                             <aside className="lg:col-span-4">
                                 <div className="lg:sticky lg:top-24">
-                                    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                                    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
                                         <h3 className="font-serif text-lg mb-1" style={{ color: '#318bb0' }}>Need Help Choosing a Rehab?</h3>
                                         <p className="text-xs text-slate-400 mb-4">Our experts will help you find the right centre</p>
                                         <form className="space-y-3">
@@ -267,11 +267,11 @@ export default async function SlugPage({ params }: PageProps) {
 
                 {/* Bottom sections */}
                 {bottomSections.length > 0 && (
-                    <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+                    <section className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8 space-y-8">
                         {bottomSections.map((section, idx) => (
                             <div key={idx}>
-                                {section.title && <h2 className="text-2xl font-serif mb-4" style={{ color: '#318bb0' }}>{section.title}</h2>}
-                                {section.content && <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: section.content }} />}
+                                {section.title && <h2 className="text-xl sm:text-2xl font-serif mb-3 sm:mb-4" style={{ color: '#318bb0' }}>{section.title}</h2>}
+                                {section.content && <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: section.content }} />}
                             </div>
                         ))}
                     </section>
@@ -279,9 +279,9 @@ export default async function SlugPage({ params }: PageProps) {
 
                 {/* Final thoughts */}
                 {(seoPage.final_thoughts_title || finalThoughtsHtml) && (
-                    <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                        {seoPage.final_thoughts_title && <h2 className="text-2xl font-serif mb-4" style={{ color: '#318bb0' }}>{seoPage.final_thoughts_title}</h2>}
-                        {finalThoughtsHtml && <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: finalThoughtsHtml }} />}
+                    <section className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
+                        {seoPage.final_thoughts_title && <h2 className="text-xl sm:text-2xl font-serif mb-3 sm:mb-4" style={{ color: '#318bb0' }}>{seoPage.final_thoughts_title}</h2>}
+                        {finalThoughtsHtml && <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: finalThoughtsHtml }} />}
                     </section>
                 )}
 
@@ -311,7 +311,7 @@ export default async function SlugPage({ params }: PageProps) {
                     state={center.state}
                     city={center.city}
                 />
-                <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         <main className="col-span-1 lg:col-span-8">
                             <RehabMainDetails

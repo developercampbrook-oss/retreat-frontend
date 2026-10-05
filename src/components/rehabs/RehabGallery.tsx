@@ -67,7 +67,7 @@ export default function RehabGallery({
 
   return (
     <>
-      <section className="w-full px-6 sm:px-12 lg:px-12 mt-8">
+      <section className="w-full px-3 sm:px-8 lg:px-12 mt-8">
         <div className="">
 
           {/* Breadcrumb + logos */}

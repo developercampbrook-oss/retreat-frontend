@@ -78,7 +78,7 @@ export default function Hero() {
   }
 
   const SearchBarForm = ({ isMobile }: { isMobile: boolean }) => (
-    <div className={isMobile ? "w-full max-w-xl px-2 mt-4 mx-auto relative z-30 block md:hidden" : "absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 z-30 w-full max-w-xl px-4 hidden md:block"}>
+    <div className={isMobile ? "w-full max-w-xl px-2 mt-4 mx-auto relative z-30 block lg:hidden md:max-w-2xl" : "absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 z-30 w-full max-w-xl px-4 hidden lg:block"}>
       <form onSubmit={handleSearch}>
         <div className={`relative flex items-center bg-white shadow-xl border border-slate-200 ${isPopupOpen ? 'rounded-t-2xl rounded-b-none border-b-0' : 'rounded-full'} transition-all`}>
           <Search className="w-5 h-5 text-slate-400 absolute left-5 pointer-events-none" />
@@ -248,7 +248,7 @@ export default function Hero() {
     <section className="relative w-full mt-2" ref={popupRef}>
 
       {/* Desktop Banner */}
-      <div className="hidden md:block relative w-full px-6 sm:px-6 lg:px-8">
+      <div className="hidden lg:block relative w-full px-6 sm:px-6 lg:px-8">
         <div className="relative w-full rounded-lg md:rounded-3xl overflow-hidden shadow-lg">
           <img
             src="/images/homepage/banner.png"
@@ -276,8 +276,8 @@ export default function Hero() {
       </div>
 
       {/* Mobile Banner */}
-      <div className="block md:hidden px-2">
-        <div className="relative w-full aspect-[5/3] rounded-2xl overflow-hidden shadow-md">
+      <div className="block lg:hidden px-2 md:px-8">
+        <div className="relative w-full aspect-[5/3] md:aspect-[2/1] rounded-2xl overflow-hidden shadow-md">
           <Image
             src="/images/homepage/mpbbanner.png"
             alt="RecoverIndia Banner"
@@ -286,16 +286,16 @@ export default function Hero() {
             className="object-cover object-center"
           />
           {/* Mobile Overlay Content */}
-          <div className="absolute inset-0 flex flex-col justify-center px-3 top-20 text-left z-20">
-            <h1 className="text-[12px] xs:text-[1.625rem] font-medium text-white leading-tight max-w-[50%]">
+          <div className="absolute inset-0 flex flex-col justify-center px-3 md:px-10 top-20 md:top-16 text-left z-20">
+            <h1 className="text-[12px] xs:text-[1.625rem] md:text-3xl font-medium text-white leading-tight max-w-[50%] md:max-w-[45%]">
               Explore curated <span className="font-serif italic text-[#f7e6c4]">rehabs</span> for addiction & mental wellness recovery
             </h1>
-            <p className="text-[8px] xs:text-[11px] font-semibold text-white/90 mt-1 mb-2 tracking-wide">
+            <p className="text-[8px] xs:text-[11px] md:text-sm font-semibold text-white/90 mt-1 md:mt-3 mb-2 md:mb-4 tracking-wide">
               Guided • Holistic • Reliable
             </p>
             <button
               onClick={() => router.push('/rehabs')}
-              className="bg-[#318bb0] hover:bg-[#27708e] active:scale-95 text-white text-[9px] xs:text-[11px] font-normal uppercase rounded-full px-5 py-1.5 w-fit shadow-md transition-all cursor-pointer"
+              className="bg-[#318bb0] hover:bg-[#27708e] active:scale-95 text-white text-[9px] xs:text-[11px] md:text-sm font-normal uppercase rounded-full px-5 md:px-8 py-1.5 md:py-3 w-fit shadow-md transition-all cursor-pointer"
             >
               FIND NEAR YOU
             </button>

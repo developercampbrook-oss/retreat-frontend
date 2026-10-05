@@ -117,12 +117,12 @@ export default function RecoveryProcess({ onOpenInquiry }: RecoveryProcessProps)
 
           </div>
         </div>
-        <div className="flex md:grid md:grid-cols-5 gap-8 lg:gap-12 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scrollbar-none pb-6 -mx-6 px-6 md:mx-0 md:px-0">
+        <div className="flex md:grid md:grid-cols-5 gap-8 md:gap-5 lg:gap-12 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scrollbar-none pb-6 -mx-6 px-6 md:mx-0 md:px-0">
 
           {/* Step 1 */}
           <div className="relative flex flex-col shrink-0 w-[75vw] min-[375px]:w-[260px] snap-center md:w-auto md:shrink md:snap-none">
             <p className="text-3xl sm:text-4xl font-extrabold text-[#d9b57a] font-sans leading-none mb-1">01</p>
-            <p className="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-[#d9b57a] font-sans tracking-tighter leading-tight mb-3">Connect</p>
+            <p className="text-4xl sm:text-5xl md:text-3xl lg:text-5xl font-extrabold text-[#d9b57a] font-sans tracking-tighter leading-tight mb-3">Connect</p>
             <div className="border-t border-dashed border-slate-300 w-full my-2"></div>
             <p className="font-sarif font-bold text-[#666666] text-sm sm:text-base tracking-tighter mb-1" >Share Your Requirements</p>
             <p className="font-sarif text-[11px] min-[375px]:text-xs text-[#666666] leading-relaxed">
@@ -137,7 +137,7 @@ export default function RecoveryProcess({ onOpenInquiry }: RecoveryProcessProps)
           {/* Step 2 */}
           <div className="relative flex flex-col shrink-0 w-[75vw] min-[375px]:w-[260px] snap-center md:w-auto md:shrink md:snap-none">
             <p className="text-3xl sm:text-4xl font-extrabold text-[#65d0a8] font-sans leading-none mb-1">02</p>
-            <p className="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-[#65d0a8] font-sans  tracking-tighter leading-tight mb-3">Evaluate</p>
+            <p className="text-4xl sm:text-5xl md:text-3xl lg:text-5xl font-extrabold text-[#65d0a8] font-sans  tracking-tighter leading-tight mb-3">Evaluate</p>
             <div className="border-t border-dashed border-slate-300 w-full my-2"></div>
             <p className="font-sarif font-bold text-[#666666] text-sm sm:text-base tracking-tighter mb-1" >Clinical & Budget Assessment</p>
             <p className="font-sarif text-[11px] min-[375px]:text-xs text-[#666666] leading-relaxed">
@@ -154,7 +154,7 @@ export default function RecoveryProcess({ onOpenInquiry }: RecoveryProcessProps)
           {/* Step 3 */}
           <div className="relative flex flex-col shrink-0 w-[75vw] min-[375px]:w-[260px] snap-center md:w-auto md:shrink md:snap-none">
             <p className="text-3xl sm:text-4xl font-extrabold text-[#89bdd0] font-sans leading-none mb-1">03</p>
-            <p className="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-[#89bdd0] font-sans  leading-tight mb-3">Explore</p>
+            <p className="text-4xl sm:text-5xl md:text-3xl lg:text-5xl font-extrabold text-[#89bdd0] font-sans  leading-tight mb-3">Explore</p>
             <div className="border-t border-dashed border-slate-300 w-full my-2"></div>
 
             <p className="font-sarif font-bold text-[#666666] text-sm sm:text-base tracking-tighter mb-1">Explore Matched Rehabs</p>
@@ -171,7 +171,7 @@ export default function RecoveryProcess({ onOpenInquiry }: RecoveryProcessProps)
           {/* Step 4 */}
           <div className="relative flex flex-col shrink-0 w-[75vw] min-[375px]:w-[260px] snap-center md:w-auto md:shrink md:snap-none">
             <p className="text-3xl sm:text-4xl font-bold text-[#f5aa85] font-sans leading-none mb-1">04</p>
-            <p className="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-[#f5aa85] font-sans leading-tight mb-3">Compare</p>
+            <p className="text-4xl sm:text-5xl md:text-3xl lg:text-5xl font-extrabold text-[#f5aa85] font-sans leading-tight mb-3">Compare</p>
             <div className="border-t border-dashed border-slate-300 w-full my-2"></div>
             <p className="font-sarif font-bold text-[#666666] text-sm sm:text-base tracking-tighter mb-1">Compare Care & Comfort</p>
             <p className="font-sarif text-[11px] min-[375px]:text-xs text-[#666666] leading-relaxed">
@@ -186,7 +186,7 @@ export default function RecoveryProcess({ onOpenInquiry }: RecoveryProcessProps)
           {/* Step 5 */}
           <div className="relative flex flex-col shrink-0 w-[75vw] min-[375px]:w-[260px] snap-center md:w-auto md:shrink md:snap-none">
             <p className="text-3xl sm:text-4xl font-bold text-[#77d3ce] font-sans leading-none mb-1">05</p>
-            <p className="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-[#77d3ce] font-sans leading-tight mb-3">Recover</p>
+            <p className="text-4xl sm:text-5xl md:text-3xl lg:text-5xl font-extrabold text-[#77d3ce] font-sans leading-tight mb-3">Recover</p>
             <div className="border-t border-dashed border-slate-300 w-full my-2"></div>
             <p className="font-sarif font-bold text-[#666666] text-sm sm:text-base tracking-tighter mb-1">Begin Recovery Journey</p>
             <p className="font-sarif text-[11px] min-[375px]:text-xs text-[#666666] leading-relaxed">

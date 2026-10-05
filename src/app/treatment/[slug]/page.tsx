@@ -43,9 +43,9 @@ export default async function TreatmentLandingPage({ params }: { params: Promise
             />
 
             {page.intro && (
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
                     <div
-                        className="prose prose-slate max-w-none"
+                        className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto"
                         dangerouslySetInnerHTML={{ __html: page.intro }}
                     />
                 </div>
@@ -57,9 +57,9 @@ export default async function TreatmentLandingPage({ params }: { params: Promise
             />
 
             {page.about && (
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
                     <div
-                        className="prose prose-slate max-w-none"
+                        className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto"
                         dangerouslySetInnerHTML={{ __html: page.about }}
                     />
                 </div>

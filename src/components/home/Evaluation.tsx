@@ -59,7 +59,7 @@ export default function Evaluation({ onOpenInquiry }: EvaluationProps) {
       <div className="px-2 sm:px-6 lg:px-8">
 
         {/* Desktop View */}
-        <div className="hidden md:grid md:grid-cols-[1.1fr_auto_1.5fr] lg:grid-cols-[1fr_auto_1.4fr] gap-6 lg:gap-10 items-center">
+        <div className="hidden lg:grid lg:grid-cols-[1fr_auto_1.4fr] gap-6 lg:gap-10 items-center">
           {/* Left Column: Info & Taglines */}
           <div className="flex gap-5 lg:gap-8 items-start">
             {/* Checkmark & Taglines */}
@@ -127,9 +127,9 @@ export default function Evaluation({ onOpenInquiry }: EvaluationProps) {
         </div>
 
         {/* Mobile View */}
-        <div className="block md:hidden">
+        <div className="block lg:hidden">
           {/* Top Section */}
-          <div className="grid grid-cols-[80px_1fr] gap-4 items-start mb-8">
+          <div className="grid grid-cols-[80px_1fr] md:grid-cols-[130px_1fr] gap-4 md:gap-8 items-start mb-8">
             {/* Left: Green Tick & Taglines */}
             <div className="flex flex-col items-center gap-3 shrink-0">
               <div className="relative w-12 h-12 shrink-0">
@@ -148,11 +148,11 @@ export default function Evaluation({ onOpenInquiry }: EvaluationProps) {
 
             {/* Right: Heading & Description */}
             <div className="flex flex-col">
-              <h2 className="font-serif text-xl sm:text-2xl leading-[1.25] text-[#318bb0] font-normal mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl md:text-3xl leading-[1.25] text-[#318bb0] font-normal mb-3">
                 Your rehab stay duration is carefully evaluated by{' '}
                 <span className="text-[#38bfa7] font-serif inline-block">RecoverIndia.Org:</span>
               </h2>
-              <p className="text-[#555555] text-xs leading-relaxed font-manrope mb-4">
+              <p className="text-[#555555] text-xs md:text-sm leading-relaxed font-manrope mb-4">
                 Every individual's recovery needs are different. Experts from{' '}
                 <span className="text-[#318bb0] font-bold">Anvaya Healthcare</span> carefully evaluate the patient's condition, progress, and treatment requirements to recommend an optimum duration of stay &mdash; helping families spend only on the care genuinely required, without unnecessary extensions or avoidable costs.
               </p>
@@ -167,7 +167,7 @@ export default function Evaluation({ onOpenInquiry }: EvaluationProps) {
 
           {/* Bottom Section: Doctors Carousel */}
           <div className="relative mt-8">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 md:hidden gap-4">
               {getVisibleDoctors().map((doc, idx) => (
                 <div key={idx} className="flex flex-col items-center group">
                   <div className="relative w-full bg-[#fbf8f3] rounded-full overflow-hidden mb-3 border border-[#f0e9dd]/40 shadow-sm">
@@ -189,8 +189,23 @@ export default function Evaluation({ onOpenInquiry }: EvaluationProps) {
               ))}
             </div>
 
+            {/* Tablet: all 4 doctors */}
+            <div className="hidden md:grid grid-cols-4 gap-4">
+              {doctors.map((doc, idx) => (
+                <div key={idx} className="flex flex-col items-center group">
+                  <div className="relative w-full aspect-[3/4.5] bg-[#fbf8f3] rounded-full overflow-hidden mb-3 border border-[#f0e9dd]/40 shadow-sm">
+                    <img src={doc.image} alt={doc.name} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="text-center">
+                    <p className="font-bold text-[#318bb0] text-sm mb-0.5 leading-snug">{doc.name}</p>
+                    <p className="text-[11px] text-slate-500 font-normal leading-tight">{doc.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             {/* Carousel Arrows */}
-            <div className="flex items-center justify-center gap-4 mt-6">
+            <div className="flex md:hidden items-center justify-center gap-4 mt-6">
               <button
                 onClick={handlePrev}
                 className="w-8 h-8 rounded-full bg-[#55bead] hover:bg-[#38bfa7] active:scale-95 text-white flex items-center justify-center transition shadow-sm cursor-pointer"

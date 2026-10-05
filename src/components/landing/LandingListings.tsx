@@ -209,11 +209,11 @@ export default function ListingSection() {
     )
 
     return (
-        <section className="w-full px-4 sm:px-6 lg:px-8 py-8">
+        <section className="w-full px-3 sm:px-6 lg:px-8 py-6 md:py-8">
             <div className="max-w-7xl mx-auto">
 
                 {/* Active pills + sort */}
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-slate-100">
                     <div className="flex flex-wrap items-center gap-2">
                         {selectedCities.map((v) => <FilterPill key={v} label={v} onRemove={() => toggle(setSelectedCities, v)} />)}
                         {selectedTreatments.map((slug) => {
@@ -256,15 +256,15 @@ export default function ListingSection() {
                 </div>
 
                 {/* Main grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-12 gap-6 xl:gap-8">
 
                     {/* Left sidebar */}
-                    <aside className="hidden lg:block lg:col-span-3">
+                    <aside className="hidden lg:block xl:col-span-3">
                         <Sidebar />
                     </aside>
 
                     {/* Listings */}
-                    <main className="lg:col-span-6 space-y-0">
+                    <main className="xl:col-span-6 space-y-0">
                         <p className="hidden lg:block text-sm font-semibold mb-6" style={{ color: '#318bb0' }}>
                             Showing <span className="font-extrabold">{totalCount}</span> Rehabs & Retreats
                         </p>
@@ -301,9 +301,9 @@ export default function ListingSection() {
                     </main>
 
                     {/* Right sidebar */}
-                    <aside className="lg:col-span-3 space-y-6">
+                    <aside className="lg:col-start-2 xl:col-start-auto xl:col-span-3 space-y-6 md:max-w-md md:mx-auto lg:mx-0 lg:max-w-none">
                         {/* Doctor widget */}
-                        <div className="bg-white border border-slate-200/60 rounded-[28px] p-6 shadow-sm flex flex-col items-center text-center">
+                        <div className="bg-white border border-slate-200/60 rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 shadow-sm flex flex-col items-center text-center">
                             <div className="relative w-28 h-28 rounded-full overflow-hidden border-4 border-white shadow-md bg-[#fcfaf7] mb-4">
                                 <Image
                                     src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
@@ -374,7 +374,7 @@ export default function ListingSection() {
             {/* Mobile filter drawer */}
             {isMobileFilterOpen && (
                 <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/60 backdrop-blur-sm">
-                    <div className="w-[85%] max-w-sm h-full bg-white p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
+                    <div className="w-[88%] max-w-sm md:max-w-md h-[100dvh] bg-white p-4 sm:p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
                         <div>
                             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
                                 <span className="font-extrabold text-sm uppercase tracking-wider" style={{ color: '#318bb0' }}>Filters</span>

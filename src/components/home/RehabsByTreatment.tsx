@@ -36,7 +36,7 @@ export default function RehabsByTreatment() {
                 </div>
 
                 {/* Circles */}
-                <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 gap-x-2 gap-y-6 sm:gap-4">
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-2 gap-y-6 sm:gap-4">
                     {TREATMENTS.map((t) => (
                         <Link
                             key={t.slug}

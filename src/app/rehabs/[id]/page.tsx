@@ -44,8 +44,8 @@ export default async function RehabDetailPage({ params }: PageProps) {
         city={center.city}
       />
 
-      <div className="w-full px-6 sm:px-12 lg:px-12 pt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="w-full px-3 sm:px-8 lg:px-12 pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <main className="col-span-1 lg:col-span-8">
             <RehabMainDetails
               name={center.name}

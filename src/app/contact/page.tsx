@@ -36,25 +36,25 @@ export default function ContactPage() {
     <div className="min-h-screen text-slate-800 font-sans antialiased selection:bg-teal-500 selection:text-white">
       <Header />
 
-      <main className="w-full px-6 sm:px-12 lg:px-12 mt-12 mb-20">
+      <main className="w-full px-3 sm:px-8 lg:px-12 mt-8 md:mt-12 mb-12 md:mb-20">
         {/* Page Banner Header */}
-        <div className="max-w-7xl mx-auto mb-16 text-center lg:text-left">
+        <div className="max-w-7xl mx-auto mb-10 md:mb-16 text-center lg:text-left">
           <span className="text-xs font-bold uppercase tracking-wider text-[#128c9b] px-3 py-1 bg-teal-50 rounded-full">
             Get in Touch
           </span>
-          <h1 className="text-4xl sm:text-5xl font-serif text-[#318bb0] mt-4 mb-4 font-normal">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#318bb0] mt-4 mb-4 font-normal">
             Contact Our Care Team
           </h1>
-          <p className="text-slate-500 text-sm sm:text-base max-w-2xl leading-relaxed">
+          <p className="text-slate-500 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
             Have questions about rehab listings, treatments, admissions, or mental health resources? We are here to provide confidential, expert guidance.
           </p>
         </div>
 
         {/* Contact Info & Form Grid */}
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Contact Details & Info Card (4 cols) */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-[#f8f3ea] border border-slate-200/50 rounded-[30px] p-8 sm:p-10 shadow-sm relative overflow-hidden">
+            <div className="bg-[#f8f3ea] border border-slate-200/50 rounded-[24px] sm:rounded-[30px] p-5 sm:p-8 md:p-10 shadow-sm relative overflow-hidden">
               {/* Background logo ornament */}
               <div className="absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4 opacity-10 pointer-events-none">
                 <img src="/images/homepage/banner-bg-logo.png" alt="" className="w-48 h-48" />
@@ -106,7 +106,7 @@ export default function ContactPage() {
               </div>
 
               {/* Social Media Links */}
-              <div className="mt-12 pt-8 border-t border-slate-200/60">
+              <div className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-slate-200/60">
                 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Connect with us</p>
                 <div className="flex gap-3">
                   <a href="#" className="w-9 h-9 rounded-full bg-white text-[#128c9b] border border-slate-200/60 flex items-center justify-center hover:bg-teal-600 hover:text-white transition shadow-sm">
@@ -137,7 +137,7 @@ export default function ContactPage() {
           </div>
 
           {/* Form Card (7 cols) */}
-          <div className="lg:col-span-7 bg-[#fcfaf7] border border-slate-200/60 rounded-[30px] p-6 sm:p-10 shadow-sm">
+          <div className="lg:col-span-7 bg-[#fcfaf7] border border-slate-200/60 rounded-[24px] sm:rounded-[30px] p-5 sm:p-8 md:p-10 shadow-sm">
             {submitted ? (
               <div className="py-12 text-center">
                 <div className="w-16 h-16 bg-teal-50 border border-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -164,7 +164,7 @@ export default function ContactPage() {
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     {/* Name */}
                     <div>
                       <label htmlFor="name" className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
@@ -200,7 +200,7 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     {/* Phone */}
                     <div>
                       <label htmlFor="phone" className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
