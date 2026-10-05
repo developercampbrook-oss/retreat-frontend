@@ -17,6 +17,7 @@ import RehabsByTreatment from '@/components/home/RehabsByTreatment'
 import EvaluationSection from '@/components/home/EvaluationSection'
 
 
+
 export default function HomePage() {
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false)
 
