@@ -5,12 +5,11 @@ import Image from 'next/image'
 import { Search, MapPin, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
-const TOP_LOCATIONS = [
-  { label: 'New Delhi', slug: 'new-delhis', image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=200&q=80' },
+const TOP_LOCATIONS: { label: string; slug: string; image?: string }[] = [
+  { label: 'New Delhi', slug: 'new-delhi', image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=200&q=80' },
+  { label: 'Chennai', slug: 'chennai' },
+  { label: 'Kolkata', slug: 'kolkata' },
   { label: 'Mumbai', slug: 'mumbai', image: 'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?w=200&q=80' },
-  { label: 'Bangalore', slug: 'bangalore', image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=200&q=80' },
-  { label: 'Dehradun', slug: 'dehradun', image: 'https://images.unsplash.com/photo-1588087775694-c8b40c73c0af?w=200&q=80' },
-  { label: 'Goa', slug: 'goa', image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=200&q=80' },
 ]
 
 const COMMON_CONDITIONS = [
@@ -185,7 +184,13 @@ export default function Hero() {
                       className="flex flex-col items-center gap-1.5 shrink-0"
                     >
                       <div className="w-20 h-16 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
-                        <img src={loc.image} alt={loc.label} className="w-full h-full object-cover" />
+                        {loc.image ? (
+                          <img src={loc.image} alt={loc.label} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <MapPin className="w-6 h-6 text-slate-400" />
+                          </div>
+                        )}
                       </div>
                       <span className="text-xs font-semibold text-slate-600">{loc.label}</span>
                     </button>
