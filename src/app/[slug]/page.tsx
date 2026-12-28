@@ -128,7 +128,7 @@ export default async function SlugPage({ params }: PageProps) {
                         <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: introHtml }} />
                     </div>
                 )}
-                <ListingSection defaultCity={cityPage.default_city} defaultTreatment="" />
+                <ListingSection defaultCity={cityPage.default_city || cityPage.title} defaultTreatment="" />
                 {aboutHtml && (
                     <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-8">
                         <div className="prose prose-sm sm:prose-base prose-slate max-w-none break-words [&_table]:block [&_table]:overflow-x-auto [&_img]:h-auto" dangerouslySetInnerHTML={{ __html: aboutHtml }} />

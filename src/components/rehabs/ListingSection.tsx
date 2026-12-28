@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 import { CheckCircle2, ChevronDown, Filter, X } from 'lucide-react'
@@ -39,8 +39,14 @@ const TREATMENT_CATEGORY_LABEL: Record<string, string> = {
   geriatric: 'Geriatric (Elderly)', others: 'Others',
 }
 
-// Top cities shown first before "All Locations"
-const TOP_CITIES = ['Delhi', 'Mumbai', 'Kolkata', 'Bangalore', 'Chennai', 'Hyderabad']
+// Fixed location list. The value is the label shown; CITY_QUERY maps it to the search term sent to the API.
+const LOCATIONS = ['Mumbai', 'Kolkata', 'New Delhi', 'Chennai', 'Bengaluru']
+const CITY_QUERY: Record<string, string> = { 'New Delhi': 'Delhi' }
+
+const PRICE_LABEL: Record<string, string> = {
+  lt2: 'Less than 2 Lakhs', '2to3': '2 - 3 Lakhs', '3to4': '3 - 4 Lakhs',
+  '4to5': '4 - 5 Lakhs', gt5: '5+ Lakhs',
+}
 
 export default function ListingSection({
   defaultCity = '',
@@ -55,6 +61,10 @@ export default function ListingSection({
   const [totalCount, setTotalCount] = useState(0)
   const [filterOptions, setFilterOptions] = useState<FilterOptions | null>(null)
   const [loading, setLoading] = useState(true)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [hasMore, setHasMore] = useState(false)
+  const pageRef = useRef(1)
+  const sentinelRef = useRef<HTMLDivElement>(null)
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false)
   const [sortBy, setSortBy] = useState('Recommended First')
 
@@ -79,28 +89,64 @@ export default function ListingSection({
       .catch(console.error)
   }, [])
 
-  const fetchListings = useCallback(async () => {
-    setLoading(true)
-    try {
-      const params = new URLSearchParams()
-      if (selectedCities.length > 0) params.set('q', selectedCities[0])
-      selectedTreatments.forEach((s) => params.append('treatment', s))
-      if (selectedSurroundings.length > 0) params.set('surrounding', selectedSurroundings[0])
-      if (selectedGenders.length > 0) params.set('gender', selectedGenders[0])
-      if (selectedPrices.length > 0) params.set('price', selectedPrices[0])
-      if (selectedCategories.length > 0) params.set('category', selectedCategories[0])
-      if (sortBy === 'Price: Low to High') params.set('ordering', 'price_range')
-      if (sortBy === 'Price: High to Low') params.set('ordering', '-price_range')
-      if (sortBy === 'Newest First') params.set('ordering', '-created_at')
-      const res = await fetch(`${API_URL}/api/listings/?${params}`)
-      const data = await res.json()
-      setCenters(data.results || [])
-      setTotalCount(data.count || 0)
-    } catch (err) { console.error(err) }
-    finally { setLoading(false) }
+  const buildParams = useCallback(() => {
+    const params = new URLSearchParams()
+    if (selectedCities.length > 0) params.set('q', CITY_QUERY[selectedCities[0]] || selectedCities[0])
+    selectedTreatments.forEach((s) => params.append('treatment', s))
+    if (selectedSurroundings.length > 0) params.set('surrounding', selectedSurroundings[0])
+    if (selectedGenders.length > 0) params.set('gender', selectedGenders[0])
+    if (selectedPrices.length > 0) params.set('price', selectedPrices[0])
+    if (selectedCategories.length > 0) params.set('category', selectedCategories[0])
+    if (sortBy === 'Price: Low to High') params.set('ordering', 'price_range')
+    if (sortBy === 'Price: High to Low') params.set('ordering', '-price_range')
+    if (sortBy === 'Newest First') params.set('ordering', '-created_at')
+    return params
   }, [selectedCities, selectedTreatments, selectedSurroundings, selectedGenders, selectedPrices, selectedCategories, sortBy])
 
-  useEffect(() => { fetchListings() }, [fetchListings])
+  // First page — runs whenever a filter or the sort changes
+  useEffect(() => {
+    let cancelled = false
+    setLoading(true)
+    pageRef.current = 1
+    fetch(`${API_URL}/api/listings/?${buildParams()}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled) return
+        setCenters(data.results || [])
+        setTotalCount(data.count || 0)
+        setHasMore(!!data.next)
+      })
+      .catch(console.error)
+      .finally(() => { if (!cancelled) setLoading(false) })
+    return () => { cancelled = true }
+  }, [buildParams])
+
+  // Next pages — infinite scroll
+  const loadMore = useCallback(async () => {
+    if (loading || loadingMore || !hasMore) return
+    setLoadingMore(true)
+    try {
+      const params = buildParams()
+      params.set('page', String(pageRef.current + 1))
+      const res = await fetch(`${API_URL}/api/listings/?${params}`)
+      const data = await res.json()
+      pageRef.current += 1
+      setCenters((prev) => {
+        const seen = new Set(prev.map((c) => c.id))
+        return [...prev, ...(data.results || []).filter((c: RehabCenterCardData) => !seen.has(c.id))]
+      })
+      setHasMore(!!data.next)
+    } catch (err) { console.error(err); setHasMore(false) }
+    finally { setLoadingMore(false) }
+  }, [loading, loadingMore, hasMore, buildParams])
+
+  useEffect(() => {
+    const el = sentinelRef.current
+    if (!el) return
+    const io = new IntersectionObserver((entries) => { if (entries[0].isIntersecting) loadMore() }, { rootMargin: '400px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [loadMore])
 
   const toggle = (setter: React.Dispatch<React.SetStateAction<string[]>>, val: string) =>
     setter((prev) => prev.includes(val) ? prev.filter((i) => i !== val) : [...prev, val])
@@ -122,35 +168,18 @@ export default function ListingSection({
     return acc
   }, {} as Record<string, Treatment[]>)
 
-  // Split cities into top + rest
-  const allCities = filterOptions?.cities || []
-  const topCities = allCities.filter((c) => TOP_CITIES.includes(c))
-  const otherCities = allCities.filter((c) => !TOP_CITIES.includes(c))
-
   const Sidebar = () => (
     <div className="space-y-5">
       {/* Location */}
-      {allCities.length > 0 && (
-        <>
-          <div className="space-y-2">
-            <h5 className="text-xs font-black text-slate-400 tracking-wider uppercase">Location</h5>
-            <ul className="space-y-2">
-              {topCities.map((city) => (
-                <CheckItem key={city} label={city} checked={selectedCities.includes(city)} onChange={() => toggle(setSelectedCities, city)} />
-              ))}
-              {otherCities.length > 0 && (
-                <>
-                  <li className="text-[10px] font-black text-slate-300 uppercase tracking-widest pt-1">All Locations</li>
-                  {otherCities.map((city) => (
-                    <CheckItem key={city} label={city} checked={selectedCities.includes(city)} onChange={() => toggle(setSelectedCities, city)} />
-                  ))}
-                </>
-              )}
-            </ul>
-          </div>
-          <hr className="border-slate-100" />
-        </>
-      )}
+      <div className="space-y-2">
+        <h5 className="text-xs font-black text-slate-400 tracking-wider uppercase">Location</h5>
+        <ul className="space-y-2">
+          {LOCATIONS.map((city) => (
+            <CheckItem key={city} label={city} checked={selectedCities.includes(city)} onChange={() => toggle(setSelectedCities, city)} />
+          ))}
+        </ul>
+      </div>
+      <hr className="border-slate-100" />
 
       {/* Treatment */}
       {Object.keys(treatmentsByCategory).length > 0 && (
@@ -206,10 +235,10 @@ export default function ListingSection({
       {/* Price */}
       {(filterOptions?.price_ranges || []).length > 0 && (
         <div className="space-y-2">
-          <h5 className="text-xs font-black text-slate-400 tracking-wider uppercase">Price Range</h5>
+          <h5 className="text-xs font-black text-slate-400 tracking-wider uppercase">Price Per Month</h5>
           <ul className="space-y-2">
             {(filterOptions?.price_ranges || []).map((p) => (
-              <CheckItem key={p} label={p} checked={selectedPrices.includes(p)} onChange={() => toggle(setSelectedPrices, p)} />
+              <CheckItem key={p} label={PRICE_LABEL[p] || p} checked={selectedPrices.includes(p)} onChange={() => toggle(setSelectedPrices, p)} />
             ))}
           </ul>
         </div>
@@ -253,6 +282,7 @@ export default function ListingSection({
                   const t = filterOptions?.treatments.find((tr) => tr.slug === slug)
                   return <FilterPill key={slug} label={t?.name || slug} onRemove={() => toggle(setSelectedTreatments, slug)} />
                 })}
+                {selectedPrices.map((v) => <FilterPill key={v} label={PRICE_LABEL[v] || v} onRemove={() => toggle(setSelectedPrices, v)} />)}
                 {selectedSurroundings.map((v) => <FilterPill key={v} label={v} onRemove={() => toggle(setSelectedSurroundings, v)} />)}
                 {hasActiveFilters && (
                   <button onClick={handleClearAll} className="text-xs font-semibold text-slate-400 hover:text-slate-600 underline">
@@ -312,6 +342,11 @@ export default function ListingSection({
                 <RehabCard key={center.id} center={center} />
               ))
             )}
+
+            {/* Infinite-scroll sentinel */}
+            <div ref={sentinelRef} className="h-10 flex items-center justify-center">
+              {loadingMore && <span className="text-sm text-slate-400">Loading more...</span>}
+            </div>
           </main>
 
           {/* Right sidebar */}

@@ -39,6 +39,11 @@ const TREATMENT_CATEGORY_LABEL: Record<string, string> = {
     geriatric: 'Geriatric (Elderly)', others: 'Others',
 }
 
+const PRICE_LABEL: Record<string, string> = {
+    lt2: 'Less than 2 Lakhs', '2to3': '2 - 3 Lakhs', '3to4': '3 - 4 Lakhs',
+    '4to5': '4 - 5 Lakhs', gt5: '5+ Lakhs',
+}
+
 // Top cities shown first before "All Locations"
 const TOP_CITIES = ['Delhi', 'Mumbai', 'Kolkata', 'Bangalore', 'Chennai', 'Hyderabad']
 
@@ -197,10 +202,10 @@ export default function ListingSection() {
             {/* Price */}
             {(filterOptions?.price_ranges || []).length > 0 && (
                 <div className="space-y-2">
-                    <h5 className="text-xs font-black text-slate-400 tracking-wider uppercase">Price Range</h5>
+                    <h5 className="text-xs font-black text-slate-400 tracking-wider uppercase">Price Per Month</h5>
                     <ul className="space-y-2">
                         {(filterOptions?.price_ranges || []).map((p) => (
-                            <CheckItem key={p} label={p} checked={selectedPrices.includes(p)} onChange={() => toggle(setSelectedPrices, p)} />
+                            <CheckItem key={p} label={PRICE_LABEL[p] || p} checked={selectedPrices.includes(p)} onChange={() => toggle(setSelectedPrices, p)} />
                         ))}
                     </ul>
                 </div>
